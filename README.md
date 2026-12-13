@@ -18,7 +18,7 @@ The portfolio presents technical capabilities, education, professional experienc
 - Technical skills organized by category
 - Project descriptions with technology stacks and repository links
 - Downloadable and printable resume
-- Validated contact form with EmailJS integration
+- Validated contact form with FormSubmit email delivery
 - Accessible navigation and semantic section structure
 
 ## Selected Projects
@@ -44,7 +44,7 @@ The portfolio presents technical capabilities, education, professional experienc
 | Data and AI | NumPy, Pandas, Scikit-learn, NLP |
 | Tooling | Git, GitHub, Docker, Postman, VS Code |
 | Build Tool | Vite |
-| Contact Delivery | EmailJS |
+| Contact Delivery | FormSubmit |
 
 ## Getting Started
 
@@ -81,19 +81,13 @@ The optimized static output is written to `dist/`.
 npm run preview
 ```
 
-## Environment Configuration
+## Contact Form Configuration
 
-The contact form uses EmailJS. Create a `.env` file in the project root:
+The contact form uses [FormSubmit](https://formsubmit.co/) to deliver messages to the email address configured in `src/data/personalInfo.js`.
 
-```env
-VITE_EMAILJS_SERVICE_ID=your_service_id
-VITE_EMAILJS_TEMPLATE_ID=your_template_id
-VITE_EMAILJS_PUBLIC_KEY=your_public_key
-```
+No EmailJS account, API keys, or `.env` variables are required. On the first form submission, FormSubmit may send an activation email to the recipient address. Confirm that email to activate message delivery.
 
-Restart the development server after adding or changing environment variables.
-
-For platforms such as Vercel, Netlify, Cloudflare Pages, or GitHub Actions, add the variables under the platform's environment settings.
+When deploying to Vercel, Netlify, GitHub Pages, or another static host, no contact-form environment variables need to be added.
 
 ## Resume
 
