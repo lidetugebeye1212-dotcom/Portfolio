@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import emailjs from '@emailjs/browser';
 import { motion } from 'framer-motion';
 import {
   AlertCircle,
@@ -70,41 +69,36 @@ export default function Contact() {
     e.preventDefault();
     if (!validate()) return;
 
-    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-
-    if (!serviceId || !templateId || !publicKey) {
-      setStatus('error');
-      setFeedback(
-        'EmailJS environment variables are not configured yet. Add VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, and VITE_EMAILJS_PUBLIC_KEY in .env, or email me directly using the address on the left.'
-      );
-      return;
-    }
-
     setStatus('loading');
     setFeedback('');
 
     try {
-      await emailjs.send(
-        serviceId,
-        templateId,
-        {
-          from_name: form.fullName.trim(),
-          from_email: form.email.trim(),
+      const response = await fetch(`https://formsubmit.co/ajax/${personalInfo.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: form.fullName.trim(),
+          email: form.email.trim(),
           subject: form.subject.trim(),
           message: form.message.trim(),
-        },
-        { publicKey }
-      );
+          _subject: `Portfolio contact: ${form.subject.trim()}`,
+        }),
+      });
+
+      const result = await response.json();
+      if (!response.ok || result.success !== 'true') {
+        throw new Error(result.message || 'Unable to send your message right now.');
+      }
+
       setStatus('success');
       setFeedback('Message sent successfully! Thank you for reaching out—I will get back to you soon.');
       setForm(INITIAL_FORM);
     } catch (err) {
       setStatus('error');
-      setFeedback(
-        err?.text || 'Unable to send message right now. Please try emailing me directly.'
-      );
+      setFeedback(err?.message || 'Unable to send message right now. Please try again later.');
     }
   };
 
@@ -345,7 +339,7 @@ export default function Contact() {
                   {status === 'loading' ? 'Sending...' : 'Send Message'}
                 </Button>
                 <span className="font-mono text-[11px] text-slate-500">
-                  Powered by EmailJS
+                  Secure form submission
                 </span>
               </div>
             </form>
