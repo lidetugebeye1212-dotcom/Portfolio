@@ -20,6 +20,7 @@ export const skillCategories = [
     icon: 'Layout',
     skills: [
       { name: 'React', tag: 'UI Library' },
+      { name: 'Next.js', tag: 'React Framework' },
       { name: 'Tailwind CSS', tag: 'Styling' },
       { name: 'JavaScript', tag: 'ES6+' },
       { name: 'HTML5', tag: 'Semantic' },
